@@ -76,6 +76,9 @@ class Collaboration {
             try {
                 console.log("connected to the server");
                 this.hasCollaborationStarted = true;
+                if (!this.projectSync) {
+                    this.projectSync = new ProjectSync(this.activity, socket);
+                }
                 socket.emit("joinRoom", {room_id, name});
                 this.activity.collabCursor.trackCursor();
             } catch (error) {
